@@ -45,7 +45,7 @@ services:
       - 7878:7878
     volumes:
       - /opt/radarr/data:/config
-      - /media/pechi/D/MEDIA/Movies:/movies
+      - ${MOVIES_ROOT}:/movies
     restart: unless-stopped
   sonarr:
     image: lscr.io/linuxserver/sonarr:latest
@@ -58,7 +58,7 @@ services:
       - 8989:8989
     volumes:
       - /opt/sonarr/data:/config
-      - /media/pechi/D/MEDIA/WebSeries:/tv
+      - ${TV_ROOT}:/tv
     restart: unless-stopped
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent:latest
@@ -75,6 +75,20 @@ services:
       - 6881:6881/udp
     volumes:
       - /opt/qbittorrent/config:/config
-      - /media/pechi/D/MEDIA/Movies:/downloads
+      - ${MOVIES_ROOT}:/downloads
+    restart: unless-stopped
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - /opt/bazarr/config:/config
+      - ${MOVIES_ROOT}:/movies 
+      - ${TV_ROOT}:/tv 
+    ports:
+      - 6767:6767
     restart: unless-stopped
 networks: {}
